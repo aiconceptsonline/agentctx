@@ -3,6 +3,69 @@
   "description": "Running record of engineering lessons from building agentctx. Ordered newest-first within each phase.",
   "entries": [
     {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Serialise interaction state as typed blocks, not flat text.",
+      "context": "ModHarness-RL shows that compression and steering programs require structured access to individual history units (tool calls, observations, reasoning traces) — operations that are impossible or fragile on concatenated strings.",
+      "resolution": "Define a canonical Block dataclass (type, content, metadata, timestamp, agent_id) as the atom of agentctx's run state; all storage, retrieval, and cross-agent transfer operates on sequences of Block.",
+      "rule": "Never store agent history as a single string field; always preserve block-level granularity through the full checkpoint lifecycle."
+    },
+    {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Separate compression policy from storage policy.",
+      "context": "A fixed truncation applied at storage time destroys information that a future, better compression program could have used; ModHarness-RL replays archived full trajectories under new compression programs to measure harness quality.",
+      "resolution": "agentctx checkpoints should store the full typed-block history; compression to fit a context window should be a read-time operation applied by the caller, not a write-time lossy transform.",
+      "rule": "Checkpoint writes are lossless; context window assembly is a separate, pluggable read operation."
+    },
+    {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Offline trajectory replay is a first-class evaluation primitive.",
+      "context": "ModHarness-RL proposes and scores candidate harness programs by replaying them over past trajectories without re-running the live model — cheap, parallelisable, and model-agnostic.",
+      "resolution": "Expose a replay API in agentctx that accepts a checkpoint sequence and a Compression/Steering callable, executes deterministically, and returns a scored trace — enabling harness A/B testing against production checkpoints.",
+      "rule": "Any harness configuration change must be evaluable offline against existing checkpoints before deployment to live agents."
+    },
+    {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Aggregated secrets stores are highest-value targets",
+      "context": "Frameworks that consolidate many upstream provider keys (LiteLLM, Dify) were specifically chosen because one breach yields many credentials.",
+      "resolution": "agentctx context frames should contain opaque key references (e.g., secret-manager ARNs or vault paths), never resolved key material, so the context bus cannot serve as a credential aggregation point.",
+      "rule": "Never let the memory substrate become a secrets store; treat any string matching a known API key pattern as a sanitisation failure."
+    },
+    {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Agent checkpoints are dual-use forensic artifacts",
+      "context": "The attackers' own run-state logs were captured and used against them by Amazon's honeypot, confirming that checkpoints reveal operational intent.",
+      "resolution": "agentctx checkpoint writers must apply credential-pattern redaction before persisting; consumers of checkpoints (including defensive tooling) should be able to audit redaction coverage.",
+      "rule": "Treat every checkpoint as potentially observable by an adversary; redact before write, not after read."
+    },
+    {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Self-funding attack loops can evade spend-based detection if quotas are not federated",
+      "context": "Stolen keys funded further model calls, meaning the victim's quota absorbed the cost of the attack's expansion — obscuring anomalous spend behind the attacker's own stolen allowance.",
+      "resolution": "agentctx fleet context frames should carry per-agent cumulative-spend metadata so orchestrators can enforce cross-fleet budget caps and detect peers whose spend pattern diverges from their declared task profile.",
+      "rule": "Budget and quota metadata belong in the shared context bus, not only in the upstream provider dashboard."
+    },
+    {
+      "date": "2026-11-16",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Trust boundaries must include credential provenance, not just agent identity",
+      "context": "A compromised agent retains its identity but its credentials now originate from an adversarial source; identity-only trust checks would pass it through.",
+      "resolution": "Extend agentctx's cross-agent trust boundary model with a key-provenance field (boot-injected vs. runtime-acquired vs. fleet-propagated) and default to lower trust for non-boot-injected credentials.",
+      "rule": "Agent identity and credential provenance are orthogonal trust axes; evaluate both independently."
+    },
+    {
       "date": "2026-11-09",
       "phase": "auto",
       "category": "research",

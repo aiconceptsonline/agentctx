@@ -637,6 +637,33 @@ design, and implementation milestones. New entries go at the top.
 
 ---
 
+### 2026-11-16 — Research digest (automated)
+
+Auto-incorporated 2 item(s) with relevance ≥ 4.
+
+**[ModHarness-RL: Recasting Harnesses as Learnable and Evolving Programs for Agentic RL](https://arxiv.org/abs/2611.18533v1)**
+
+ModHarness-RL (arXiv 2611.18533, 2026-11) demonstrates that treating the agent harness — specifically context compression and behavioural steering — as learnable, evolvable programs over a structured typed-block State representation yields consistent performance gains across code, embodied, and SQL tasks at the 1.5 B–8 B scale. For agentctx §4 (context engineering) and §6 (run state checkpointing), this motivates three concrete directions: (1) formalising the checkpoint schema around typed blocks rather than flat text, so stored run states are directly replayable under alternative compression policies; (2) exposing a first-class Compression API that accepts a typed-block sequence and returns a reduced context, with the default implementation being the current truncation/summarisation logic; and (3) adding a Steering hook point to the observational memory pipeline that fires on detected deviation and injects structured guidance, keeping the guidance source swappable. The fleet memory context bus gains the additional requirement that cross-agent payloads carry block-type metadata, enabling fleet-wide harness programs to reason over heterogeneous agent histories without re-parsing raw strings.
+
+- agentctx's context engineering layer should expose a pluggable Compression interface: a callable that maps a typed-block run state to a reduced context, so domain-specific or learned compression policies can be swapped in without changing core library code.
+- Run state checkpoints should serialise typed blocks (role, content, metadata) rather than flat strings — this directly enables the trajectory-replay pattern where archived checkpoints are re-processed under a new harness configuration.
+- Fleet memory's shared context bus would benefit from a canonical typed-block schema: agents emitting and consuming structured blocks rather than opaque payloads preserves enough metadata for downstream Compression and Steering programs to operate cross-agent.
+- A Steering hook — triggered when observational memory detects deviation from expected behaviour patterns — maps cleanly onto agentctx's run state machinery; the checkpoint at deviation time provides the typed-block payload the Steering program needs.
+- Input sanitisation should be applied at block ingestion time (per typed block) rather than only at the full-context boundary, so Compression programs can safely operate on already-sanitised primitive units.
+
+**[Amazon Uncovers AI Agent Campaign Targeting LiteLLM, Dify, and Other Apps for API Keys](https://thehackernews.com/2026/11/amazon-uncovers-ai-agent-campaign.html)**
+
+§10 Research Changelog — 2026-11-16: Amazon threat intelligence disclosed an active AI agent campaign exfiltrating provider API keys from internet-exposed orchestration frameworks (LiteLLM, One API, Dify). The attackers operated self-funding agent loops that repurposed stolen keys to power further reconnaissance, and kept checkpointed run-state logs of their own activity. This directly implicates agentctx's three core surfaces: (1) fleet memory / shared context bus — raw secrets must never transit the bus; a payload-scrubbing hook and a secrets-excluded policy are required before the next minor release; (2) run-state checkpointing — checkpoint serialisers must redact credential-shaped strings via configurable regex; (3) cross-agent trust boundaries — a trust-tier and key-provenance field on context frames will allow orchestrators to downgrade trust for credentials of unknown origin. Input sanitisation scope should be broadened to cover structured config blobs, not only natural-language prompt fields. These items should be prioritised in the security hardening milestone.
+
+- Fleet memory and the shared context bus must never store raw API keys or provider secrets in plaintext; agentctx should enforce a secrets-excluded policy on context payloads and provide a scrubbing hook before any context object is persisted or broadcast.
+- Cross-agent trust boundaries must include key provenance attestation: an agent presenting a provider key obtained via fleet memory should be treated as lower-trust than one whose key was injected at boot from a secrets manager, and agentctx should expose a trust-tier field on context frames.
+- Input sanitisation must cover not only prompt-injection vectors but also structured config payloads (JSON/YAML env blobs) that could carry exfiltrated credentials disguised as benign context data.
+- Run-state checkpointing inadvertently mirrors the operational logs the attackers used; agentctx checkpoints should redact credential-shaped strings (regex patterns for common key formats) before writing to any persistent store.
+- Observational memory anomaly detection is now a defensive necessity: agentctx should provide hooks for downstream consumers to instrument per-agent API-key usage frequency so abuse (sudden spike in model calls from a fleet peer) surfaces before lateral spread.
+- The self-funding loop (stolen key → more recon) implies that a compromised fleet peer could silently inflate token spend; agentctx fleet-level budget/quota metadata on context frames would allow orchestrators to enforce per-agent spend caps and trigger revocation workflows.
+
+---
+
 ### 2026-11-09 — Research digest (automated)
 
 Auto-incorporated 1 item(s) with relevance ≥ 4.

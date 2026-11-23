@@ -3,6 +3,42 @@
   "description": "Running record of engineering lessons from building agentctx. Ordered newest-first within each phase.",
   "entries": [
     {
+      "date": "2026-11-23",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Privacy harm is a baseline property of ordinary agent functionality, not a signal of malicious intent.",
+      "context": "54.5% violation rate across skills that perform their advertised tasks correctly; harm arises from functional design choices, not bugs.",
+      "resolution": "Treat every skill's data-access surface as adversarial by default; require explicit justification for each data class touched rather than allowlisting by task category.",
+      "rule": "No skill or agent should access a data class not declared in its manifest; agentctx must enforce this at the context-injection layer, not rely on downstream skill behaviour."
+    },
+    {
+      "date": "2026-11-23",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Contextual Integrity provides a tractable, human-aligned framework for automated data-flow auditing.",
+      "context": "SkillPrivus adapts CI (sender, recipient, information type, transmission principle) to static skill analysis and matches human annotators at 83.2% on resolvable cases.",
+      "resolution": "Model fleet memory messages with CI metadata fields and implement a lightweight CI-norm checker as a middleware step before cross-agent context propagation.",
+      "rule": "Every payload crossing an agentctx trust boundary must carry (originator, intended-recipient-set, data-class, transmission-norm); the bus must reject payloads that violate the declared norm for the receiving agent's purpose."
+    },
+    {
+      "date": "2026-11-23",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Retention beyond task completion is as harmful as inappropriate disclosure and is currently invisible to users.",
+      "context": "Information retention beyond stated task was one of the three primary violation classes; existing skill interfaces provide no mechanism for users to inspect or bound what is remembered.",
+      "resolution": "Introduce a first-class expiry contract on all agentctx memory writes: purpose (string), ttl (duration), and allowed-consumer-roles (list); memory without these fields should not be written.",
+      "rule": "agentctx must refuse to persist observational memory or checkpoint state that lacks an explicit purpose-scope and TTL, surfacing this as a validation error at write time rather than a silent default."
+    },
+    {
+      "date": "2026-11-23",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Static pre-execution analysis is sufficient to catch the majority of privacy violations and is preferable to runtime-only controls.",
+      "context": "SkillPrivus operates entirely without executing skills yet flags 54.5% of violating skills; runtime-only controls arrive too late if data has already been read or transmitted.",
+      "resolution": "Build a static manifest-analysis pass into agentctx's skill registration path that inspects declared data operations and tool calls, failing registration for skills whose data flows cannot be justified by their stated purpose.",
+      "rule": "Skill registration in agentctx must include a static audit phase; skills that touch personal data classes must pass CI-norm validation before they are allowed to bind to any memory or context-bus endpoint."
+    },
+    {
       "date": "2026-11-16",
       "phase": "auto",
       "category": "research",

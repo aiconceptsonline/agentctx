@@ -227,6 +227,11 @@
   "arxiv:2611.18523",
   "arxiv:2611.18533",
   "arxiv:2611.18543",
+  "arxiv:2611.26747",
+  "arxiv:2611.27876",
+  "arxiv:2611.27920",
+  "arxiv:2611.27951",
+  "arxiv:2611.27973",
   "http://bair.berkeley.edu/blog/2026/03/13/spex/",
   "http://bair.berkeley.edu/blog/2026/07/26/abbel/",
   "https://machinelearningmastery.com/5-architectural-patterns-for-persistent-memory-and-state-in-ai-agents/",
@@ -258,6 +263,7 @@
   "https://martinfowler.com/bliki/LLM-Voice.html",
   "https://martinfowler.com/rachels-ramblings/good-devs-wary.html",
   "https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/",
+  "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini/",
   "https://research.google/blog/introducing-groundsource-turning-news-reports-into-data-with-gemini/",
   "https://research.google/blog/open-and-emergent-problems-in-agentic-privacy-and-security-a-contextual-angle/",
   "https://research.google/blog/symptomai-towards-a-conversational-ai-agent-for-everyday-symptom-assessment/",
@@ -443,5 +449,8 @@
   "https://www.marktechpost.com/2026/11/07/buoyant-kinference-open-source-inference-control-plane-kubernetes-vllm/",
   "https://www.marktechpost.com/2026/11/09/reason-machines-aspen-open-source-git-server-ai-agents/",
   "https://www.marktechpost.com/2026/11/14/stanford-memorilla-memory-system-16-memory-tokens/",
-  "https://www.marktechpost.com/2026/11/16/meta-jittests-llm-catching-tests-privacy-bugs/"
+  "https://www.marktechpost.com/2026/11/16/meta-jittests-llm-catching-tests-privacy-bugs/",
+  "https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/",
+  "https://www.marktechpost.com/2026/11/22/best-personal-ai-agents-2026/",
+  "https://www.marktechpost.com/2026/11/22/google-gemini-api-tool-retrieval/"
 ]

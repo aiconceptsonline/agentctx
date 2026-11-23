@@ -637,6 +637,22 @@ design, and implementation milestones. New entries go at the top.
 
 ---
 
+### 2026-11-23 — Research digest (automated)
+
+Auto-incorporated 1 item(s) with relevance ≥ 4.
+
+**[SkillPrivus: Uncovering PRIVacy of USe Harms in Agentic Skills](https://arxiv.org/abs/2611.26747)**
+
+SkillPrivus (arXiv 2611.26747, Nov 2026) audited 726 public marketplace skills and found privacy-of-use violations in 54.5% of those handling personal data, with harms arising from sensitive inference, over-retention, and unexpected disclosure during ordinary operation. The study validates Contextual Integrity as a machine-applicable norm for data-flow appropriateness (83.2% human agreement). For agentctx §10: these findings motivate three roadmap items — (1) CI-aware provenance labels on fleet memory payloads to enforce recipient-appropriateness at the context bus layer; (2) mandatory retention TTL and purpose-binding fields on all observational memory writes; and (3) a static pre-registration audit hook in the skill/plugin loading path that extracts declared data operations and blocks flows violating stated task scope before execution.
+
+- Fleet memory's cross-agent trust boundaries must enforce CI norms: data shared on the context bus should carry a provenance label (originating skill, stated purpose, expected recipients) so receiving agents can verify the flow is contextually appropriate before consuming it.
+- Observational memory needs an explicit retention TTL and purpose-binding field — the paper shows retention beyond task completion is a primary violation class, so agentctx should refuse to persist context that lacks a declared scope or expiry.
+- Input sanitisation should be extended from injection-prevention to privacy-preserving transformation: strip or pseudonymise PII from context payloads before they propagate across fleet memory, using the CI recipient-appropriateness model as a filter.
+- A pre-registration audit hook analogous to SkillPrivus's static pass should be first-class in agentctx's skill/plugin loading path — extracting declared data operations from skill manifests and flagging flows that violate the agent's stated purpose before any execution occurs.
+- Run-state checkpoints that capture personal data should be tagged with the originating skill's stated purpose; replay of a checkpoint into a different agent context should require explicit trust-boundary elevation, not silently inherit the original skill's access.
+
+---
+
 ### 2026-11-16 — Research digest (automated)
 
 Auto-incorporated 2 item(s) with relevance ≥ 4.

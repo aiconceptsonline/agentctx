@@ -232,6 +232,12 @@
   "arxiv:2611.27920",
   "arxiv:2611.27951",
   "arxiv:2611.27973",
+  "arxiv:2611.34954",
+  "arxiv:2611.35167",
+  "arxiv:2611.35225",
+  "arxiv:2611.37917",
+  "arxiv:2611.37936",
+  "arxiv:2611.37941",
   "http://bair.berkeley.edu/blog/2026/03/13/spex/",
   "http://bair.berkeley.edu/blog/2026/07/26/abbel/",
   "https://machinelearningmastery.com/5-architectural-patterns-for-persistent-memory-and-state-in-ai-agents/",
@@ -271,6 +277,7 @@
   "https://research.google/blog/testing-llms-on-superconductivity-research-questions/",
   "https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/",
   "https://research.google/blog/unlocking-dependable-responses-with-gemini-enterprise-agent-platforms-agentic-rag/",
+  "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/",
   "https://research.google/blog/vibe-coding-xr-accelerating-ai-xr-prototyping-with-xr-blocks-and-gemini/",
   "https://thehackernews.com/2026/03/anthropic-finds-22-firefox.html",
   "https://thehackernews.com/2026/03/openai-codex-security-scanned-12.html",
@@ -317,6 +324,7 @@
   "https://unit42.paloaltonetworks.com/ai-agent-supply-chain-risks/",
   "https://unit42.paloaltonetworks.com/ai-enabled-malware-analysis/",
   "https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/",
+  "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
   "https://unit42.paloaltonetworks.com/gemini-live-in-chrome-hijacking/",
   "https://unit42.paloaltonetworks.com/genai-llm-prompt-fuzzing/",
   "https://unit42.paloaltonetworks.com/navigating-security-tradeoffs-ai-agents/",
@@ -452,5 +460,7 @@
   "https://www.marktechpost.com/2026/11/16/meta-jittests-llm-catching-tests-privacy-bugs/",
   "https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/",
   "https://www.marktechpost.com/2026/11/22/best-personal-ai-agents-2026/",
-  "https://www.marktechpost.com/2026/11/22/google-gemini-api-tool-retrieval/"
+  "https://www.marktechpost.com/2026/11/22/google-gemini-api-tool-retrieval/",
+  "https://www.marktechpost.com/2026/11/23/anthropic-claude-ship-pull-request-agents/",
+  "https://www.marktechpost.com/2026/11/24/openai-cisco-shirudo-ebpf-linux-runtime/"
 ]

@@ -3,6 +3,33 @@
   "description": "Running record of engineering lessons from building agentctx. Ordered newest-first within each phase.",
   "entries": [
     {
+      "date": "2026-11-30",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Schema volume, not schema count, is the dominant context cost in tool-rich agents.",
+      "context": "Benchmarks show the uninvoked-tool schema cache consumes up to 86% of the prefix even when fewer than 10% of tools are called per turn.",
+      "resolution": "TRACE ranks tools by predicted relevance per turn and prefills only their schemas, cutting prefix to 17% of baseline with no meaningful accuracy drop.",
+      "rule": "When injecting tool schemas into agent context, always filter by turn-level relevance before prefill; never inject the full registry unconditionally."
+    },
+    {
+      "date": "2026-11-30",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Random context pruning is not a safe approximation for relevance-based pruning — the two regimes behave qualitatively differently.",
+      "context": "Same-count random schema removal proved catastrophic while targeted removal of uninvoked schemas left task success unchanged, invalidating perplexity-proxy tuning assumptions.",
+      "resolution": "Compress on predicted relevance, not on arbitrary budget distribution; validate compression strategies against task-success metrics, not perplexity.",
+      "rule": "Never equate 'fewer tokens' with 'right tokens'; context compression quality must be measured end-to-end on downstream task metrics."
+    },
+    {
+      "date": "2026-11-30",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Conformal prediction offers a tractable path to distribution-free guarantees on context-engineering decisions.",
+      "context": "Existing compression methods lacked formal bounds; TRACE's conformal calibration layer provides the first provable task-success guarantee under cache compression without distributional assumptions.",
+      "resolution": "Adopt conformal calibration as the statistical backbone for any agentctx context budget parameter that operators must reason about under risk — it is cheap, model-agnostic, and formally grounded.",
+      "rule": "Expose context-compression parameters as risk budgets with conformal guarantees rather than raw size limits; this lets operators make principled reliability trade-offs instead of tuning blind thresholds."
+    },
+    {
       "date": "2026-11-23",
       "phase": "auto",
       "category": "research",

@@ -637,6 +637,22 @@ design, and implementation milestones. New entries go at the top.
 
 ---
 
+### 2026-11-30 — Research digest (automated)
+
+Auto-incorporated 1 item(s) with relevance ≥ 4.
+
+**[Tool-Relevance-Aware Cache Eviction with Conformal Guarantees for Agentic Inference](https://arxiv.org/abs/2611.34954)**
+
+TRACE (arXiv 2611.34954, 2026-11) demonstrates that KV-cache tool-schema bloat — 77–86% of the agentic prompt prefix on average — can be safely eliminated turn-by-turn via a lightweight relevance ranker coupled with conformal risk calibration, retaining only ~17–25% of the prefix with distribution-free task-success guarantees at 3–5× prefill speedup. For agentctx, this motivates a first-class 'tool-relevance budget' abstraction in the context-engineering layer: score registered tools against each turn's intent, inject only top-k schemas under a configurable risk budget, and persist relevance scores in run-state checkpoints. The conformal guarantee framework also suggests a principled API surface (max_degradation parameter) for fleet operators who need statistical rather than heuristic context-compression contracts.
+
+- agentctx's context-engineering layer should implement tool-relevance-aware schema injection: rather than dumping the full tool registry into every prompt, it should score tool schemas against the current turn's intent and prefill only the top-k, mirroring TRACE's keep rule — this directly reduces token spend and latency for every agent in a fleet.
+- The conformal calibration mechanism maps cleanly onto agentctx's context budget API: a risk-budget parameter (e.g. max_task_success_loss=0.02) could govern how aggressively schemas are pruned, giving operators a statistical guarantee rather than a heuristic knob.
+- Fleet memory and the shared context bus are high-value targets for this compression: when tool registries are broadcast to many agents, schema-dominated payloads multiply — per-agent relevance filtering before bus injection would substantially reduce cross-agent context traffic.
+- Run-state checkpointing should cache per-turn tool-relevance scores so that repeated calls within a session reuse predictions without re-ranking, amortizing the lightweight predictor cost across a multi-turn run.
+- Input sanitisation pipelines that currently operate on full prompts (including all tool schemas) could be scoped to only the retained schemas, reducing sanitisation surface and latency proportionally.
+
+---
+
 ### 2026-11-23 — Research digest (automated)
 
 Auto-incorporated 1 item(s) with relevance ≥ 4.

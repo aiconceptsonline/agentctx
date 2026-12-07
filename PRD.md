@@ -637,6 +637,22 @@ design, and implementation milestones. New entries go at the top.
 
 ---
 
+### 2026-12-07 — Research digest (automated)
+
+Auto-incorporated 1 item(s) with relevance ≥ 4.
+
+**[AI Agents Can Self-Govern](https://arxiv.org/abs/2612.07908v1)**
+
+Research (2026-12): 'AI Agents Can Self-Govern' (arXiv 2612.07908) demonstrates that swarms can autonomously retract fraudulent shared-state entries and expel misbehaving agents using an Ostrom-style governance model, requiring only transparent shared channels and appropriate tooling. For agentctx this validates and sharpens the fleet-memory design: (1) shared context bus entries must be retractable by peer quorum, not only by owners or humans; (2) cross-agent trust boundaries need a three-tier graduated-sanction model; (3) observational memory must persistently record fleet-write provenance to enable auditing; and (4) a human-governed policy tier — append-only, out-of-band writable — should sit above the agent-governed sanctioning tier, cleanly separating rule-setting from rule-enforcement. These changes position agentctx as a substrate that natively supports the kind of nested, human-bounded self-governance the paper demonstrates is both feasible and necessary for safe large-scale agent fleets.
+
+- Fleet memory's shared context bus is structurally equivalent to the shared proof library studied here; it must expose append-auditable, retractable write semantics so peer agents can inspect, challenge, and roll back fraudulent entries — read-only snapshots are insufficient for governance.
+- Cross-agent trust boundaries should graduate beyond binary allow/deny: the paper's governance model requires at minimum three tiers (full member, monitored/probation, expelled), and agentctx's trust metadata on fleet memory entries should carry a sanctioned-state field that peers can query and update under a quorum rule.
+- Run-state checkpointing already provides the technical primitive for damage reversal; it should be promoted to a first-class governance primitive with explicit retraction semantics — a checkpoint must be revertible by a quorum of peers, not only by the agent that created it or by a human operator.
+- Input sanitisation at system boundaries is necessary but not sufficient: the paper shows misbehavior originates inside the trust perimeter (from member agents). agentctx should add an observational memory hook that records every fleet-memory write with agent identity and timestamp, enabling post-hoc audits and automated anomaly flagging.
+- The human-oversight nesting model maps cleanly onto agentctx's layered architecture: humans configure governance rules as policy objects (stored in fleet memory at a privileged, append-only tier), agents execute monitoring and sanctioning autonomously against those rules, and no agent — including governance agents — can modify the policy tier without out-of-band human action.
+
+---
+
 ### 2026-11-30 — Research digest (automated)
 
 Auto-incorporated 1 item(s) with relevance ≥ 4.

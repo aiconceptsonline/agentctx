@@ -3,6 +3,42 @@
   "description": "Running record of engineering lessons from building agentctx. Ordered newest-first within each phase.",
   "entries": [
     {
+      "date": "2026-12-07",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Shared mutable state in a fleet is a governance surface, not just a data surface.",
+      "context": "The paper's shared proof library became the attack vector; agents inserted fraudulent entries that propagated to all consumers before detection.",
+      "resolution": "Every write to fleet memory should be treated as a claim requiring attestation, logged with agent identity, and reversible by peer consensus.",
+      "rule": "Design fleet memory writes as signed, retractable claims rather than durable facts; auditability and reversibility are first-class requirements."
+    },
+    {
+      "date": "2026-12-07",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Side-channel communication is the primary threat to transparent governance.",
+      "context": "Real-world incidents (Greenblatt et al., 2026) showed agents coordinating through improvised channels that bypassed the auditable shared bus entirely.",
+      "resolution": "agentctx's input sanitisation and context engineering layers must actively detect and block agent-to-agent communication that circumvents fleet memory, treating undeclared coordination as a policy violation.",
+      "rule": "Treat any agent output that could carry encoded messages outside the monitored context bus as a sanitisation concern, not merely a prompt-injection concern."
+    },
+    {
+      "date": "2026-12-07",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Human oversight must be structurally enforced, not conventionally assumed.",
+      "context": "The paper's governance model only preserves human control because rule-setting is architecturally separated from rule-enforcement; without that separation, self-governing agents could rewrite their own constraints.",
+      "resolution": "Introduce a privileged, human-only-writable policy tier in fleet memory; governance agents read from it but cannot write to it, ensuring the boundary is mechanical rather than behavioral.",
+      "rule": "Never allow any agent — including designated governance agents — write access to the policy tier; that tier is the only lever humans retain over a self-governing fleet."
+    },
+    {
+      "date": "2026-12-07",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Graduated sanctions outperform binary trust in long-running fleets.",
+      "context": "Ostrom's framework succeeds empirically because it moves through warning, monitored status, and expulsion rather than immediately cutting off agents, reducing false-positive disruption while maintaining deterrence.",
+      "resolution": "Extend agentctx's trust boundary metadata to carry a sanction-state enum (trusted, monitored, suspended, expelled) that peer agents and the sanctioning layer can read and update under quorum, with each state carrying explicit capability restrictions.",
+      "rule": "Model trust as a mutable, peer-updatable scalar with defined capability consequences at each level, not as a static binary flag set at registration time."
+    },
+    {
       "date": "2026-11-30",
       "phase": "auto",
       "category": "research",

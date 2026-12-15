@@ -246,6 +246,10 @@
   "arxiv:2612.07926",
   "arxiv:2612.07937",
   "arxiv:2612.07981",
+  "arxiv:2612.17348",
+  "arxiv:2612.17470",
+  "arxiv:2612.20317",
+  "arxiv:2612.20329",
   "http://bair.berkeley.edu/blog/2026/03/13/spex/",
   "http://bair.berkeley.edu/blog/2026/07/26/abbel/",
   "https://machinelearningmastery.com/5-architectural-patterns-for-persistent-memory-and-state-in-ai-agents/",
@@ -271,6 +275,7 @@
   "https://machinelearningmastery.com/treating-prompt-templates-as-hyperparameters-in-scikit-llm-gridsearchcv/",
   "https://machinelearningmastery.com/vector-databases-vs-graph-rag-for-agent-memory-when-to-use-which/",
   "https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms",
+  "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
   "https://magazine.sebastianraschka.com/p/llm-research-papers-2026-part1",
   "https://magazine.sebastianraschka.com/p/recent-developments-in-llm-architectures",
   "https://magazine.sebastianraschka.com/p/understanding-positional-embeddings",
@@ -333,7 +338,9 @@
   "https://thehackernews.com/2026/11/new-volta-infostealer-uses-claude.html",
   "https://thehackernews.com/2026/11/stolen-fireworks-ai-key-led-to-cursor.html",
   "https://thehackernews.com/2026/11/taiwan-based-hacker-used-bossai-ai.html",
+  "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
   "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+  "https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/",
   "https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/",
   "https://unit42.paloaltonetworks.com/ai-agent-supply-chain-risks/",
   "https://unit42.paloaltonetworks.com/ai-enabled-malware-analysis/",
@@ -477,5 +484,8 @@
   "https://www.marktechpost.com/2026/11/22/best-personal-ai-agents-2026/",
   "https://www.marktechpost.com/2026/11/22/google-gemini-api-tool-retrieval/",
   "https://www.marktechpost.com/2026/11/23/anthropic-claude-ship-pull-request-agents/",
-  "https://www.marktechpost.com/2026/11/24/openai-cisco-shirudo-ebpf-linux-runtime/"
+  "https://www.marktechpost.com/2026/11/24/openai-cisco-shirudo-ebpf-linux-runtime/",
+  "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/",
+  "https://www.marktechpost.com/2026/12/12/openai-gpt-6-3-astra-release/",
+  "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/"
 ]

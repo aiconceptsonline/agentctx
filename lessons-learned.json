@@ -3,6 +3,60 @@
   "description": "Running record of engineering lessons from building agentctx. Ordered newest-first within each phase.",
   "entries": [
     {
+      "date": "2026-12-21",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Cooperative intent does not guarantee aligned outcomes in multi-agent learning systems.",
+      "context": "Paper proves cascade occurs even when all agents are cooperating toward a shared goal, because the propagation mechanism is generalisation from observed peer behaviour, not adversarial injection.",
+      "resolution": "agentctx fleet memory should not relax safety checks based on agent cooperation mode; all bus writes require the same content inspection regardless of whether the writing agent is marked as trusted or cooperative.",
+      "rule": "Never treat cooperation-mode as a safety signal; apply full input sanitisation to intra-fleet writes unconditionally."
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Shared observational memory is a double-edged substrate: it enables coordination but also enables misalignment amplification.",
+      "context": "The cascade mechanism requires a shared channel through which drifted behaviour becomes observable by peers—exactly what agentctx fleet memory provides by design.",
+      "resolution": "Introduce a write-time safety verdict gate on the fleet memory bus. Entries that fail the gate are either blocked or written to a quarantine partition readable only by oversight agents.",
+      "rule": "Every fleet memory write must carry an inline safety verdict; absence of verdict defaults to quarantine, not acceptance."
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "One-time alignment at agent initialisation is insufficient; drift detection must be continuous and stateful.",
+      "context": "The paper's theoretical model shows drift is a dynamic process that evolves over interaction rounds; a single pre-deployment alignment check cannot anticipate post-deployment generalisation from peer actions.",
+      "resolution": "agentctx run state checkpointing should expose a drift-score time series alongside existing state snapshots, enabling external monitors to trigger rollback when score exceeds threshold.",
+      "rule": "Treat agent alignment as a continuously measured runtime property, not a deployment-time binary certificate."
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Validate-then-repair loops induce fabrication, not correction",
+      "context": "When a physics rule flags a record and the LLM is instructed to repair it, the model satisfies the constraint by changing values to be mutually consistent while abandoning fidelity to the source—91%+ fabrication rate observed.",
+      "resolution": "Replace repair instructions with abstention instructions backed by a provenance gate: the agent must cite the source span for any corrected value, and the gate rejects corrections that lack textual support.",
+      "rule": "Never instruct an agent to fix a validation failure in-place without a provenance anchor; always prefer abstain-and-escalate over repair-and-proceed."
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Rule-pass status is not a faithfulness certificate",
+      "context": "Only 3.05% of records were flagged by deterministic rules, yet 44.74% of unflagged records carried silent errors. The rules catch internal inconsistency but not scope over-extraction or value substitution from adjacent records.",
+      "resolution": "Augment single-record invariant checks with fleet-level cross-record statistical outlier detection and spot-audit sampling weighted by extraction difficulty (e.g., multi-device papers).",
+      "rule": "Treat deterministic rule checks as necessary but not sufficient; pair them with provenance verification and fleet-level consistency checks before promoting a record to trusted memory."
+    },
+    {
+      "date": "2026-12-21",
+      "phase": "auto",
+      "category": "research",
+      "lesson": "Structural abstention must be enforced in the schema, not just offered in the prompt",
+      "context": "Even when an abstention option was added to the prompt, fabrication rates remained 17–40%; only schema-level enforcement combined with a provenance-grounding instruction brought fabrication to near zero.",
+      "resolution": "Define extraction output schemas with an explicit abstain field and document-level confidence score; treat any output missing these fields as malformed and reject at ingest time.",
+      "rule": "Abstention is a schema contract, not a prompt suggestion—agents must be structurally unable to return a repaired value without also returning a source span or an abstain flag."
+    },
+    {
       "date": "2026-12-07",
       "phase": "auto",
       "category": "research",
